@@ -9,8 +9,16 @@
 @media(max-width:760px){.layout{grid-template-columns:1fr}.result{position:static}header{padding:22px 18px 8px}main{padding:0 18px 30px}.card{padding:17px}.fields{gap:11px}}@media print{header,main{padding:0}.layout{display:block}.card{break-inside:avoid}button{display:none}body{background:white}.result{position:static}}
 </style>
 </head>
-<body><header><div class="brand">VerbaLab <span>BR</span></div><small>v0.1 · Código aberto</small></header>
+<body><header><div class="brand">VerbaLab <span>BR</span></div><small>v0.2 · Código aberto</small></header>
 <main><div class="intro"><h1>Simulador de verbas trabalhistas</h1><p>Estime valores brutos com a memória de cálculo em três módulos independentes. Nenhum dado é enviado ou armazenado. Preencha somente valores fictícios ou anonimizados.</p></div>
+<section class="card"><h2>Auxiliar de datas e aviso prévio</h2><p class="note">Para contrato contínuo, sem suspensões. Informe a data real de admissão e o último dia efetivo (ou comunicação da dispensa, se o aviso for integralmente indenizado). O auxiliar não altera automaticamente a memória financeira.</p>
+<div class="fields" id="date-fields">
+<label>Admissão<input id="hire" type="date" min="1900-01-01" max="2100-12-31" value="2025-06-01"></label>
+<label>Desligamento / comunicação<input id="departure" type="date" min="1900-01-01" max="2100-12-31" value="2026-11-20"></label>
+<label class="wide">Aviso prévio<select id="indemnity"><option value="yes">Integralmente indenizado, quando devido</option><option value="no">Sem projeção adicional (data efetiva já informada)</option></select></label>
+</div><div class="total" id="date-result" aria-live="polite" style="margin:14px 0 0"></div>
+<p class="note" style="margin:9px 0 0">Aviso proporcional estimado pelo tempo completo na comunicação, limitado a 90 dias; para aviso misto, acordo ou condições especiais, apure separadamente. Os avos de 13º são os do ano da saída e, se houver, do ano seguinte, antes de abatimentos. Confirme faltas, afastamentos, projeção e pagamentos; férias proporcionais continuam em campo manual.</p>
+</section>
 <div class="layout"><form id="form">
 <section class="card"><h2>Verbas rescisórias</h2><div class="fields">
 <label class="wide">Remuneração mensal (R$)<input name="salary" type="number" step=".01" min="0" required value="3000"><small>Informe a base remuneratória aplicável, incluindo médias quando cabíveis.</small></label>
@@ -35,7 +43,7 @@
 <label>Dias úteis<input name="workdays" type="number" min="1" max="31" value="25" required></label>
 <label>Dias de repouso/feriados<input name="restdays" type="number" min="0" max="30" value="5" required></label>
 </div><p class="note" style="margin:12px 0 0">DSR somente quando devido. Use a regra aplicável à categoria e à escala. Reflexos em outras verbas e FGTS sobre horas extras devem ser apurados separadamente.</p></section>
-<div class="buttons"><button type="submit">Calcular</button><button type="button" class="alt" id="example">Restaurar exemplo</button><button type="button" class="alt" id="print">Imprimir / PDF</button></div><div id="error" class="error" role="alert"></div></form>
+<div class="buttons"><button type="submit">Calcular</button><button type="button" class="alt" id="example">Restaurar exemplo</button><button type="button" class="alt" id="print">Imprimir / PDF</button><button type="button" class="alt" id="export">Exportar CSV</button></div><div id="error" class="error" role="alert"></div></form>
 <aside class="card result" aria-live="polite"><h2>Memória de cálculo</h2><div class="total"><small>Saldo bruto das verbas rescisórias após pagamentos informados</small><strong id="directBalance">R$ 0,00</strong></div>
 <dl id="rows"></dl><p class="note" style="margin:16px 0 0">Simulação indicativa; não calcula INSS, IRRF, juros, correção, descontos legais, multas dos arts. 467/477, reflexos completos ou direitos especiais. Valores não são automaticamente cumulativos.</p></aside>
 </div><footer>Fundamentos: <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">CLT</a> (arts. 59, 137, 146, 147, 487); <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm">Constituição Federal</a> (art. 7º); <a href="https://www.planalto.gov.br/ccivil_03/leis/l4090.htm">Lei 4.090/62</a>; <a href="https://www.planalto.gov.br/ccivil_03/leis/l8036compilada.htm">Lei 8.036/90</a>; <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm">Lei 12.506/11</a>; Tema 255 do TST. Ferramenta experimental, não substitui liquidação profissional.</footer></main>
@@ -46,12 +54,32 @@ const rows=[
 ['FGTS e multa',null],['Depósitos devidos (8%)','fgtsDue'],['Diferença de depósitos','fgtsDifference'],['Multa estimada','fine'],
 ['Horas extras e DSR',null],['Hora normal','hourly'],['Horas extras','overtime'],['DSR estimado','dsr'],['Total de horas extras + DSR','overtimeTotal']
 ];
-function update(){const error=document.getElementById('error');try{
+let lastResult=null;
+function update(){lastResult=null;const error=document.getElementById('error');try{
 if(!form.checkValidity())throw new Error('Revise os campos antes de calcular.');
 const values=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));
-const r=VerbaLab.calculate(values);error.textContent='';
+const r=VerbaLab.calculate(values);lastResult={values,result:r};error.textContent='';
 document.getElementById('directBalance').textContent=f.format(r.directBalance);
 document.getElementById('rows').replaceChildren(...rows.map(([label,key])=>{const box=document.createElement('div');box.className=key?'item':'section';if(key){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=f.format(r[key]);box.append(dt,dd)}else box.textContent=label;return box}));
 }catch(e){error.textContent=e.message;document.getElementById('directBalance').textContent='—';document.getElementById('rows').replaceChildren()}}
-form.addEventListener('submit',e=>{e.preventDefault();update()});form.addEventListener('input',update);document.getElementById('example').onclick=()=>{form.reset();update()};document.getElementById('print').onclick=()=>window.print();update();
+form.addEventListener('submit',e=>{e.preventDefault();update()});form.addEventListener('input',update);document.getElementById('example').onclick=()=>{form.reset();update()};document.getElementById('print').onclick=()=>window.print();
+document.getElementById('export').onclick=()=>{
+  if(!lastResult)return;
+  const entries=rows.filter(([label,key])=>key).map(([label,key])=>[label,lastResult.result[key].toFixed(2).replace('.',',')]);
+  const data=[['VerbaLab BR - estimativa indicativa','R$'],...entries,['Saldo bruto após pagamentos',lastResult.result.directBalance.toFixed(2).replace('.',',')]];
+  const csv='\uFEFF'+data.map(row=>row.join(';')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}), url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='verbalab-estimativa.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function updateDates(){
+  const result=document.getElementById('date-result');result.replaceChildren();
+  try{
+    const t=VerbaLab.dateHelper(document.getElementById('hire').value,document.getElementById('departure').value,document.getElementById('indemnity').value==='yes');
+    const lines=[['Tempo completo na data informada',t.years+' ano(s)'],['Aviso proporcional estimado (se devido)',t.suggestedNoticeDays+' dias'],['Data final considerada',t.projectedDate.split('-').reverse().join('/')],...t.thirteenthByYear.map(x=>['13º de '+x.year,x.avos+'/12 avos'])];
+    for(const [label,value] of lines){const line=document.createElement('div');line.className='item';const l=document.createElement('span'),v=document.createElement('strong');l.textContent=label;v.textContent=value;line.append(l,v);result.append(line)}
+  }catch(e){result.textContent=e.message;}
+}
+document.getElementById('date-fields').addEventListener('input',updateDates);
+document.getElementById('date-fields').addEventListener('change',updateDates);
+updateDates();update();
 </script></body></html>

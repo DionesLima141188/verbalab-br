@@ -33,7 +33,41 @@
     const dsr=money(overtime/workdays*restdays);
     return {balance,notice,bonus,holidays,third,gross,payments,directBalance,fgtsDue,fgtsDifference,fine,hourly,overtime,dsr,overtimeTotal:sum([overtime,dsr])};
   }
-  const api={calculate,money};
+  const DAY=86400000;
+  function parseDate(value){
+    if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new RangeError('Informe uma data válida (AAAA-MM-DD).');
+    const d=new Date(value+'T00:00:00Z');
+    if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==value||d.getUTCFullYear()<1900||d.getUTCFullYear()>2100) throw new RangeError('Data inválida (1900–2100).');
+    return d;
+  }
+  function iso(date){return date.toISOString().slice(0,10);}
+  // Gregorian employment-date arithmetic; 29 February anniversaries use 28 February in non-leap years.
+  function anniversary(date,year){
+    const month=date.getUTCMonth(), last=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+    return new Date(Date.UTC(year,month,Math.min(date.getUTCDate(),last)));
+  }
+  function dateHelper(start,end,indemnified){
+    const a=parseDate(start), b=parseDate(end);
+    if(b<a) throw new RangeError('A data de desligamento deve ser igual ou posterior à admissão.');
+    if(typeof indemnified!=='boolean') throw new TypeError('Informe se o aviso é integralmente indenizado.');
+    let years=b.getUTCFullYear()-a.getUTCFullYear();
+    if(b<anniversary(a,b.getUTCFullYear())) years--;
+    const suggestedNoticeDays=Math.min(90,30+3*years);
+    const appliedDays=indemnified?suggestedNoticeDays:0;
+    const projected=new Date(b.getTime()+appliedDays*DAY);
+    const thirteenthByYear=[];
+    for(let year=b.getUTCFullYear();year<=projected.getUTCFullYear();year++){
+      let avos=0;
+      for(let month=0;month<12;month++){
+        const first=Date.UTC(year,month,1), last=Date.UTC(year,month+1,0);
+        const coveredDays= Math.max(0,Math.floor((Math.min(last,projected.getTime())-Math.max(first,a.getTime()))/DAY)+1);
+        if(coveredDays>=15) avos++;
+      }
+      thirteenthByYear.push({year,avos});
+    }
+    return {years,suggestedNoticeDays,appliedDays,projectedDate:iso(projected),thirteenthByYear};
+  }
+  const api={calculate,money,dateHelper};
   if(typeof module!=='undefined' && module.exports) module.exports=api;
   else root.VerbaLab=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

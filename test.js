@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {calculate} = require('./calc');
+const {calculate,dateHelper} = require('./calc');
 const base={salary:3000,days:15,noticeDays:30,thirteenth:6,vacation:6,fullVacations:0,doubleVacations:0,payments:0,fgtsBase:42000,fgtsPaid:2000,fineBase:3120,fineRate:40,divisor:200,hours:20,premium:50,workdays:25,restdays:5};
 const r=calculate(base);
 assert.deepEqual([r.balance,r.notice,r.bonus,r.holidays,r.third,r.gross,r.directBalance], [1500,3000,1500,1500,500,8000,8000]);
@@ -13,4 +13,18 @@ assert.throws(()=>calculate({...base,divisor:0}));
 assert.throws(()=>calculate({...base,thirteenth:13}));
 assert.throws(()=>calculate({...base,days:1.5}));
 assert.throws(()=>calculate({...base,workdays:27,restdays:5}));
-console.log('11 verificações passaram.');
+// Date helper: synthetic boundary and projection cases.
+assert.equal(dateHelper('2025-06-01','2026-05-31',true).suggestedNoticeDays,30);
+assert.equal(dateHelper('2025-06-01','2026-06-01',true).suggestedNoticeDays,33);
+assert.equal(dateHelper('2000-01-01','2026-01-01',true).suggestedNoticeDays,90);
+assert.equal(dateHelper('2024-02-29','2025-02-28',true).years,1);
+assert.equal(dateHelper('2025-06-01','2026-11-20',true).projectedDate,'2026-12-23');
+assert.deepEqual(dateHelper('2026-12-01','2026-12-20',true).thirteenthByYear,[{year:2026,avos:1},{year:2027,avos:1}]);
+assert.deepEqual(dateHelper('2026-11-17','2026-11-30',false).thirteenthByYear,[{year:2026,avos:0}]);
+assert.deepEqual(dateHelper('2026-11-16','2026-11-30',false).thirteenthByYear,[{year:2026,avos:1}]);
+assert.equal(dateHelper('2026-01-01','2026-06-30',false).projectedDate,'2026-06-30');
+assert.throws(()=>dateHelper('2026-02-30','2026-04-01',true));
+assert.throws(()=>dateHelper('2027-01-01','2026-01-01',true));
+assert.deepEqual(dateHelper('2024-02-15','2024-02-29',false).thirteenthByYear,[{year:2024,avos:1}]);
+assert.throws(()=>dateHelper('2026-01-01','2026-01-02',null));
+console.log('24 verificações passaram.');
