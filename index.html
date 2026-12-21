@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerbaLab BR | Simulador trabalhista</title>
+<style>
+:root{color-scheme:light;--ink:#14332d;--muted:#53665d;--bg:#f3f5ef;--card:#fff;--accent:#0c745b;--line:#dbe4dc;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{max-width:1100px;margin:auto;padding:32px 24px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:850;letter-spacing:-1px;font-size:1.6rem}.brand span{color:var(--accent)}header small{color:var(--muted)}main{max-width:1100px;margin:auto;padding:0 24px 48px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:-.06em;margin:12px 0}h2{font-size:1.2rem;line-height:1.2;margin:0 0 14px}p{margin:0 0 18px;color:var(--muted)}.intro{max-width:750px}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.86fr);gap:20px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}label{display:flex;flex-direction:column;gap:5px;font-weight:650;font-size:.86rem}label small{color:var(--muted);font-weight:400;font-size:.76rem;line-height:1.4}input,select{font:inherit;color:var(--ink);width:100%;border:1px solid #b9c9bf;padding:10px 12px;border-radius:10px;background:#fff}input:focus,select:focus,button:focus-visible{outline:3px solid #73c9b0;outline-offset:2px}.buttons{display:flex;gap:9px;flex-wrap:wrap}button{cursor:pointer;font:inherit;font-weight:700;border-radius:10px;padding:10px 16px;color:white;background:var(--accent);border:1px solid var(--accent)}button.alt{background:white;color:var(--accent);border-color:var(--line)}.result{position:sticky;top:16px}.total{padding:18px;background:#e5f2e9;border-radius:14px;margin:0 0 17px}.total small{display:block;color:var(--muted);font-size:13px}.total strong{display:block;font-size:clamp(1.9rem,4vw,2.65rem);letter-spacing:-.05em;color:var(--ink)}dl{margin:0}.item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem}.item dd{font-weight:700;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}.item dt{min-width:0}.section{margin:20px 0 4px;font-weight:750;font-size:.85rem;color:var(--muted)}.note{font-size:.8rem;line-height:1.45;color:var(--muted)}.error{color:#921f22;font-weight:700;margin-top:12px}.intro small{color:var(--muted)}a{color:var(--accent)}footer{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;font-size:.84rem;color:var(--muted)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.result{position:static}header{padding:22px 18px 8px}main{padding:0 18px 30px}.card{padding:17px}.fields{gap:11px}}@media print{header,main{padding:0}.layout{display:block}.card{break-inside:avoid}button{display:none}body{background:white}.result{position:static}}
+</style>
+</head>
+<body><header><div class="brand">VerbaLab <span>BR</span></div><small>v0.1 · Código aberto</small></header>
+<main><div class="intro"><h1>Simulador de verbas trabalhistas</h1><p>Estime valores brutos com a memória de cálculo em três módulos independentes. Nenhum dado é enviado ou armazenado. Preencha somente valores fictícios ou anonimizados.</p></div>
+<div class="layout"><form id="form">
+<section class="card"><h2>Verbas rescisórias</h2><div class="fields">
+<label class="wide">Remuneração mensal (R$)<input name="salary" type="number" step=".01" min="0" required value="3000"><small>Informe a base remuneratória aplicável, incluindo médias quando cabíveis.</small></label>
+<label>Saldo de salário (dias)<input name="days" type="number" min="0" max="30" required value="15"></label>
+<label>Aviso indenizado (dias)<input name="noticeDays" type="number" min="0" max="90" required value="30"><small>0 se não devido ou trabalhado.</small></label>
+<label>13º devido (avos)<input name="thirteenth" type="number" min="0" max="12" required value="6"></label>
+<label>Férias proporcionais (avos)<input name="vacation" type="number" min="0" max="12" required value="6"></label>
+<label>Períodos integrais simples<input name="fullVacations" type="number" min="0" max="100" required value="0"></label>
+<label>Períodos devidos em dobro<input name="doubleVacations" type="number" min="0" max="100" required value="0"></label>
+<label class="wide">Valores já pagos sobre estas verbas (R$)<input name="payments" type="number" step=".01" min="0" required value="0"><small>Não inclua depósitos do FGTS. Informe os avos já considerando projeção do aviso, se aplicável.</small></label>
+</div></section>
+<section class="card"><h2>FGTS e multa</h2><p class="note">Use valores de todo o período que pretende apurar. Não some automaticamente o resultado às demais verbas.</p><div class="fields">
+<label class="wide">Base remuneratória sujeita ao FGTS (R$)<input name="fgtsBase" type="number" step=".01" min="0" required value="42000"><small>Ex.: salários, 13º e aviso indenizado sujeitos ao FGTS; exclua férias indenizadas.</small></label>
+<label>Depósitos comprovados (R$)<input name="fgtsPaid" type="number" step=".01" min="0" required value="2000"></label>
+<label>Multa aplicável<select name="fineRate"><option value="40">40% (se devida)</option><option value="20">20% (se devida)</option><option value="0">Não apurar</option></select></label>
+<label class="wide">Base do FGTS para multa (R$)<input name="fineBase" type="number" step=".01" min="0" required value="3120"><small>Depósitos devidos para fins rescisórios (inclusive valores já recolhidos); verifique atualização, juros, saques e exclusão da projeção do aviso indenizado, Tema 255 do TST.</small></label>
+</div></section>
+<section class="card"><h2>Horas extras e DSR</h2><p class="note">Simulação de um único mês homogêneo. Informe o divisor da jornada contratual e os dias da competência.</p><div class="fields">
+<label>Divisor mensal<input name="divisor" type="number" min="1" max="300" value="200" required></label>
+<label>Horas extras (mês)<input name="hours" type="number" min="0" step=".01" value="20" required></label>
+<label>Adicional (%)<input name="premium" type="number" min="50" max="1000" step=".01" value="50" required></label>
+<label>Dias úteis<input name="workdays" type="number" min="1" max="31" value="25" required></label>
+<label>Dias de repouso/feriados<input name="restdays" type="number" min="0" max="30" value="5" required></label>
+</div><p class="note" style="margin:12px 0 0">DSR somente quando devido. Use a regra aplicável à categoria e à escala. Reflexos em outras verbas e FGTS sobre horas extras devem ser apurados separadamente.</p></section>
+<div class="buttons"><button type="submit">Calcular</button><button type="button" class="alt" id="example">Restaurar exemplo</button><button type="button" class="alt" id="print">Imprimir / PDF</button></div><div id="error" class="error" role="alert"></div></form>
+<aside class="card result" aria-live="polite"><h2>Memória de cálculo</h2><div class="total"><small>Saldo bruto das verbas rescisórias após pagamentos informados</small><strong id="directBalance">R$ 0,00</strong></div>
+<dl id="rows"></dl><p class="note" style="margin:16px 0 0">Simulação indicativa; não calcula INSS, IRRF, juros, correção, descontos legais, multas dos arts. 467/477, reflexos completos ou direitos especiais. Valores não são automaticamente cumulativos.</p></aside>
+</div><footer>Fundamentos: <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">CLT</a> (arts. 59, 137, 146, 147, 487); <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm">Constituição Federal</a> (art. 7º); <a href="https://www.planalto.gov.br/ccivil_03/leis/l4090.htm">Lei 4.090/62</a>; <a href="https://www.planalto.gov.br/ccivil_03/leis/l8036compilada.htm">Lei 8.036/90</a>; <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm">Lei 12.506/11</a>; Tema 255 do TST. Ferramenta experimental, não substitui liquidação profissional.</footer></main>
+<script src="calc.js"></script><script>
+const form=document.getElementById('form'), f=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const rows=[
+['Saldo de salário','balance'],['Aviso prévio indenizado','notice'],['13º proporcional','bonus'],['Férias (principal)','holidays'],['Terço constitucional','third'],['Total bruto','gross'],['Pagamentos informados','payments'],
+['FGTS e multa',null],['Depósitos devidos (8%)','fgtsDue'],['Diferença de depósitos','fgtsDifference'],['Multa estimada','fine'],
+['Horas extras e DSR',null],['Hora normal','hourly'],['Horas extras','overtime'],['DSR estimado','dsr'],['Total de horas extras + DSR','overtimeTotal']
+];
+function update(){const error=document.getElementById('error');try{
+if(!form.checkValidity())throw new Error('Revise os campos antes de calcular.');
+const values=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));
+const r=VerbaLab.calculate(values);error.textContent='';
+document.getElementById('directBalance').textContent=f.format(r.directBalance);
+document.getElementById('rows').replaceChildren(...rows.map(([label,key])=>{const box=document.createElement('div');box.className=key?'item':'section';if(key){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=f.format(r[key]);box.append(dt,dd)}else box.textContent=label;return box}));
+}catch(e){error.textContent=e.message;document.getElementById('directBalance').textContent='—';document.getElementById('rows').replaceChildren()}}
+form.addEventListener('submit',e=>{e.preventDefault();update()});form.addEventListener('input',update);document.getElementById('example').onclick=()=>{form.reset();update()};document.getElementById('print').onclick=()=>window.print();update();
+</script></body></html>

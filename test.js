@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const {calculate} = require('./calc');
+const base={salary:3000,days:15,noticeDays:30,thirteenth:6,vacation:6,fullVacations:0,doubleVacations:0,payments:0,fgtsBase:42000,fgtsPaid:2000,fineBase:3120,fineRate:40,divisor:200,hours:20,premium:50,workdays:25,restdays:5};
+const r=calculate(base);
+assert.deepEqual([r.balance,r.notice,r.bonus,r.holidays,r.third,r.gross,r.directBalance], [1500,3000,1500,1500,500,8000,8000]);
+assert.deepEqual([r.fgtsDue,r.fgtsDifference,r.fine],[3360,1360,1248]);
+assert.deepEqual([r.hourly,r.overtime,r.dsr,r.overtimeTotal],[15,450,90,540]);
+assert.equal(calculate({...base,payments:2000}).directBalance,6000);
+assert.equal(calculate({...base,fgtsPaid:5000}).fgtsDifference,0);
+assert.equal(calculate({...base,fineRate:20}).fine,624);
+assert.equal(calculate({...base,fullVacations:1,doubleVacations:1,vacation:0}).holidays,9000);
+assert.throws(()=>calculate({...base,divisor:0}));
+assert.throws(()=>calculate({...base,thirteenth:13}));
+assert.throws(()=>calculate({...base,days:1.5}));
+assert.throws(()=>calculate({...base,workdays:27,restdays:5}));
+console.log('11 verificações passaram.');
