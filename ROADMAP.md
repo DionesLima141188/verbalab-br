@@ -11,9 +11,9 @@ This roadmap describes planned work, not claims of existing features or guarante
 | 5 | Accessible UI, bilingual docs and structured exports | Mobile usability and keyboard tests, readable results, local export |
 | 6 | Community validation, regression coverage and versioned release | Public issue triage, contributor review, changelog and reproducible tests |
 
-## Current state (v0.2)
+## Current state (v0.3)
 
-Working browser calculator; separate termination, FGTS and overtime modules; calendar helper for notice and 13th-salary fractions; local CSV export; MIT license; bilingual documentation; 24 automated synthetic checks. No confirmed external adoption or contribution metrics yet.
+Working browser calculator; separate termination, FGTS and overtime modules; integrated calendar-based termination estimate with notice, annual 13th-salary and proportional-vacation fractions; responsive tabbed interface, two overtime rates, local CSV/copy/print; MIT license; bilingual documentation; 49 automated synthetic checks. No confirmed external adoption or contribution metrics yet.
 
 ## Community needs
 

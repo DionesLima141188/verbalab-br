@@ -13,3 +13,9 @@ Todos os valores são fictícios. Casos auditáveis para conferência independen
 | G – corte de 14 dias | 17/11/2026 a 30/11/2026; sem projeção | 13º: 0/12 em 2026 | 14 dias inclusive |
 
 Run `node test.js` to execute the automated checks. See README for legal references, assumptions and limitations. If a result diverges from applicable law in a particular scenario, open an issue using only synthetic inputs.
+
+## Version 0.3: integrated termination example
+
+Fictional salary R$ 3,000; admission 01/06/2025; dismissal communication 20/11/2026; fully indemnified notice; one simple full vacation period unpaid; prior payments R$ 1,000. The projected end is 23/12/2026, 33 days' notice, 20 salary days, 12/12 of 13th salary, 7/12 proportional vacation. Gross R$ 14,633.33 and estimated direct balance R$ 13,633.33, before taxes. Full vacation periods must be verified manually.
+
+Overtime example: R$ 2,200 salary, divisor 220, 20 hours at 50%, 10 hours at 100%, 25 working days and 5 rest days. Overtime R$ 500, DSR R$ 100, total R$ 600.

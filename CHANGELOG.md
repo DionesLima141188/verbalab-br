@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3
+
+- Responsive calculator with independent tabs, blank initial fields and explicit synthetic examples.
+- Integrated termination-date calculation of notice, 13th salary per year, salary-day suggestion and proportional vacations.
+- Separate earned periods from unpaid full vacations; manual corrections and payments/deductions.
+- FGTS and dual-rate overtime/DSR tools; copy, CSV and print.
+- Expanded automated coverage from 24 to 49 checks.
+
+
 ## 0.2 — 2026-12-20
 
 - Added a UTC calendar helper for full years of employment, estimated notice duration, fully indemnified notice projection and annual 13th-salary fractions.

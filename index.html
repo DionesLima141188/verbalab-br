@@ -1,85 +1,204 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VerbaLab BR | Simulador trabalhista</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142c37">
+<meta name="description" content="Calculadoras trabalhistas abertas: rescisão, FGTS e horas extras.">
+<title>VerbaLab BR | Calculadora trabalhista</title>
 <style>
-:root{color-scheme:light;--ink:#14332d;--muted:#53665d;--bg:#f3f5ef;--card:#fff;--accent:#0c745b;--line:#dbe4dc;font:16px/1.55 system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{max-width:1100px;margin:auto;padding:32px 24px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:850;letter-spacing:-1px;font-size:1.6rem}.brand span{color:var(--accent)}header small{color:var(--muted)}main{max-width:1100px;margin:auto;padding:0 24px 48px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:-.06em;margin:12px 0}h2{font-size:1.2rem;line-height:1.2;margin:0 0 14px}p{margin:0 0 18px;color:var(--muted)}.intro{max-width:750px}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.86fr);gap:20px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}label{display:flex;flex-direction:column;gap:5px;font-weight:650;font-size:.86rem}label small{color:var(--muted);font-weight:400;font-size:.76rem;line-height:1.4}input,select{font:inherit;color:var(--ink);width:100%;border:1px solid #b9c9bf;padding:10px 12px;border-radius:10px;background:#fff}input:focus,select:focus,button:focus-visible{outline:3px solid #73c9b0;outline-offset:2px}.buttons{display:flex;gap:9px;flex-wrap:wrap}button{cursor:pointer;font:inherit;font-weight:700;border-radius:10px;padding:10px 16px;color:white;background:var(--accent);border:1px solid var(--accent)}button.alt{background:white;color:var(--accent);border-color:var(--line)}.result{position:sticky;top:16px}.total{padding:18px;background:#e5f2e9;border-radius:14px;margin:0 0 17px}.total small{display:block;color:var(--muted);font-size:13px}.total strong{display:block;font-size:clamp(1.9rem,4vw,2.65rem);letter-spacing:-.05em;color:var(--ink)}dl{margin:0}.item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem}.item dd{font-weight:700;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}.item dt{min-width:0}.section{margin:20px 0 4px;font-weight:750;font-size:.85rem;color:var(--muted)}.note{font-size:.8rem;line-height:1.45;color:var(--muted)}.error{color:#921f22;font-weight:700;margin-top:12px}.intro small{color:var(--muted)}a{color:var(--accent)}footer{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;font-size:.84rem;color:var(--muted)}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.result{position:static}header{padding:22px 18px 8px}main{padding:0 18px 30px}.card{padding:17px}.fields{gap:11px}}@media print{header,main{padding:0}.layout{display:block}.card{break-inside:avoid}button{display:none}body{background:white}.result{position:static}}
+:root{color-scheme:light;--ink:#172f3b;--muted:#586d78;--bg:#f4f6f8;--line:#dde5e9;--white:#fff;--accent:#096c5b;--accent-dark:#064c40;--soft:#e3f3ee;--nav:#142c37;--radius:16px;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);min-width:0}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--nav);color:#fff}.header-inner{max-width:1200px;margin:auto;padding:16px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:760;letter-spacing:-.035em;font-size:1.34rem;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:34px;height:34px;background:#a2e4c9;color:#133b33;border-radius:9px;font-weight:850;font-size:.9rem;letter-spacing:-.08em}.brand em{color:#a2e4c9;font-style:normal}
+.source-link{color:#d0e4e4;font-size:.8rem;white-space:nowrap}.source-link:hover{color:white}
+main{max-width:1200px;margin:auto;padding:28px 26px 44px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:19px}.intro h1{margin:0;font-size:clamp(1.6rem,3.1vw,2.15rem);letter-spacing:-.045em;line-height:1.16;font-weight:760}.intro p{margin:6px 0 0;color:var(--muted);font-size:.91rem}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#e5eaee;border-radius:12px;padding:4px;margin-bottom:18px;max-width:620px}
+.tab{padding:10px 5px;min-width:0;font-size:.9rem;font-weight:700;border:0;border-radius:9px;background:transparent;color:#526571;white-space:nowrap;box-shadow:none}.tab[aria-selected="true"]{background:white;color:var(--accent-dark);box-shadow:0 1px 4px #152c3720}
+.layout{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:18px;align-items:start}.panel{min-width:0}.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--white);padding:21px;min-width:0;box-shadow:0 3px 10px #243e4b06}
+.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:17px}.card h2{font-size:1.13rem;line-height:1.3;letter-spacing:-.018em;margin:0}.card p{font-size:.85rem;color:var(--muted);margin:5px 0 0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px;align-items:start;min-width:0}.wide{grid-column:1/-1}.field{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%;font-size:.83rem;font-weight:650;line-height:1.4}.field small{color:var(--muted);font-weight:400;font-size:.75rem;line-height:1.4}
+input,select{font:inherit;font-size:16px;font-weight:500;color:var(--ink);width:100%;min-width:0;max-width:100%;min-height:46px;display:block;border:1px solid #cbd7de;border-radius:9px;background:white;padding:10px 12px;box-shadow:0 1px 2px #142c3705}
+input[type=date]{appearance:none;-webkit-appearance:none;min-width:0;max-width:100%;width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:24px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #a0dbc8;outline-offset:2px;border-color:var(--accent)}
+input::placeholder{color:#82939e}input:invalid:not(:placeholder-shown){border-color:#b55750}
+.money-field{display:flex;align-items:center;border:1px solid #cbd7de;border-radius:9px;overflow:hidden;min-width:0;background:white;min-height:46px}.money-field span{padding-left:12px;color:var(--muted);font-weight:600;font-size:.9rem}.money-field input{border:0;box-shadow:none;min-width:0;padding-left:8px}.money-field:focus-within{outline:3px solid #a0dbc8;border-color:var(--accent)}.money-field input:focus{outline:0}
+button{font:inherit;font-weight:680;cursor:pointer;border:0;border-radius:9px;padding:10px 15px;min-height:40px;transition:background .15s}.primary{background:var(--accent);color:white}.primary:hover{background:var(--accent-dark)}.secondary{background:#f0f4f5;color:var(--ink);border:1px solid var(--line)}.secondary:hover{background:#e5eef0}.textbutton{background:transparent;color:var(--accent);font-size:.8rem;padding:3px 0;white-space:nowrap;min-height:30px}.textbutton:hover{text-decoration:underline}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:8px;margin-top:19px;flex-wrap:wrap}.actions .primary{flex:1}.actions .secondary{flex:0 1 auto}.error{color:#9e322c;background:#fff1ef;padding:10px 12px;border-radius:8px;margin-top:11px;font-size:.86rem}.error:empty{display:none}
+.details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.details summary{cursor:pointer;font-size:.88rem;font-weight:700;color:var(--accent-dark);padding:4px 0}.details[open] summary{margin-bottom:14px}.helper{border-radius:9px;background:#f0f6f5;color:var(--muted);padding:10px 11px;font-size:.78rem;line-height:1.45;margin-top:11px}
+.result{padding:0;overflow:hidden;position:sticky;top:16px}.result-head{background:var(--nav);color:#fff;padding:22px 22px 20px}.result-head .label{font-size:.76rem;color:#c9d9db;font-weight:600;letter-spacing:.02em}.result-head strong{display:block;font-weight:760;font-size:clamp(1.9rem,4vw,2.65rem);line-height:1.13;letter-spacing:-.04em;overflow-wrap:anywhere;margin:7px 0 4px;font-variant-numeric:tabular-nums}.result-head p{color:#b5c9cd;font-size:.8rem;margin:0}.result-body{padding:19px 21px 20px}.result-body h2{font-size:.99rem;margin-bottom:8px}.result-body dl{margin:0}.line{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid #e7edf0;padding:10px 0;font-size:.85rem}.line dt{min-width:0;overflow-wrap:anywhere;font-weight:500}.line dd{margin:0;text-align:right;white-space:nowrap;font-weight:680;font-variant-numeric:tabular-nums}.line.small{font-size:.78rem;color:var(--muted)}.line.sum{font-size:.92rem;font-weight:700}.line.sum dt{font-weight:700}.line.sum dd{color:var(--accent-dark)}.line:last-child{border-bottom:0}
+.empty{padding:12px 0 17px;color:var(--muted);font-size:.88rem;line-height:1.6}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#dfeae7;border:1px solid #dfeae7;border-radius:10px;overflow:hidden;margin:2px 0 14px}.fact{background:#f2f8f6;padding:10px;min-width:0}.fact span{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px}.fact b{font-size:.9rem;color:var(--accent-dark);overflow-wrap:anywhere}.facts:empty{display:none}.output-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.output-actions button{flex:1 1 auto;font-size:.8rem;padding:9px 10px;min-height:40px}.note{font-size:.76rem!important;line-height:1.5!important;margin-top:13px!important;color:var(--muted)}
+footer{color:var(--muted);font-size:.78rem;line-height:1.6;margin-top:25px;padding:16px 0;border-top:1px solid var(--line)}footer summary{cursor:pointer;color:var(--accent-dark);font-weight:600;margin-top:6px}footer p{margin:7px 0 0}.status{font-size:.78rem;color:var(--accent-dark);min-height:1em;margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:780px){.layout{grid-template-columns:minmax(0,1fr);gap:13px}.result{position:static}.header-inner{padding:12px 16px}main{padding:21px 15px 25px}.intro{margin-bottom:15px}.tabs{margin-bottom:13px;max-width:none}.card{padding:16px}.result{padding:0}.result-head{padding:18px}.result-body{padding:17px}.source-link{font-size:.73rem}.fields{gap:13px}.intro p{font-size:.85rem}}
+@media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr);gap:13px}.wide{grid-column:auto}.tab{font-size:.85rem;padding:10px 4px}.card-header{margin-bottom:14px}.intro h1{font-size:1.65rem}.result-head strong{font-size:2.18rem}.brand{font-size:1.22rem}.header-inner{gap:8px}.line{gap:8px}.actions button{min-height:45px}.line dd{font-size:.83rem}.line dt{font-size:.83rem}}
+@media print{header{background:white;color:#172f3b}.brand em{color:#096c5b}.brand-mark,.source-link,.tabs,.form-card,.intro,.output-actions,.status,footer details{display:none!important}main{padding:0}.layout{display:block}.result{box-shadow:none;border:0;position:static}.result-head{background:#fff;color:#142c37;border-bottom:1px solid #ccc;padding:12px 0}.result-head .label,.result-head p{color:#536571}.result-body{padding:12px 0}.line{break-inside:avoid}body{background:white}}
 </style>
 </head>
-<body><header><div class="brand">VerbaLab <span>BR</span></div><small>v0.2 · Código aberto</small></header>
-<main><div class="intro"><h1>Simulador de verbas trabalhistas</h1><p>Estime valores brutos com a memória de cálculo em três módulos independentes. Nenhum dado é enviado ou armazenado. Preencha somente valores fictícios ou anonimizados.</p></div>
-<section class="card"><h2>Auxiliar de datas e aviso prévio</h2><p class="note">Para contrato contínuo, sem suspensões. Informe a data real de admissão e o último dia efetivo (ou comunicação da dispensa, se o aviso for integralmente indenizado). O auxiliar não altera automaticamente a memória financeira.</p>
-<div class="fields" id="date-fields">
-<label>Admissão<input id="hire" type="date" min="1900-01-01" max="2100-12-31" value="2025-06-01"></label>
-<label>Desligamento / comunicação<input id="departure" type="date" min="1900-01-01" max="2100-12-31" value="2026-11-20"></label>
-<label class="wide">Aviso prévio<select id="indemnity"><option value="yes">Integralmente indenizado, quando devido</option><option value="no">Sem projeção adicional (data efetiva já informada)</option></select></label>
-</div><div class="total" id="date-result" aria-live="polite" style="margin:14px 0 0"></div>
-<p class="note" style="margin:9px 0 0">Aviso proporcional estimado pelo tempo completo na comunicação, limitado a 90 dias; para aviso misto, acordo ou condições especiais, apure separadamente. Os avos de 13º são os do ano da saída e, se houver, do ano seguinte, antes de abatimentos. Confirme faltas, afastamentos, projeção e pagamentos; férias proporcionais continuam em campo manual.</p>
+<body>
+<header><div class="header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">VL</span>VerbaLab <em>BR</em></div><a class="source-link" href="https://github.com/DionesLima141188/verbalab-br" target="_blank" rel="noopener">Código aberto ↗</a></div></header>
+<main>
+<div class="intro"><div><h1>Calculadora trabalhista</h1><p>Estimativas com memória de cálculo.</p></div></div>
+<nav class="tabs" role="tablist" aria-label="Calculadoras"><button class="tab" id="tab-rescisao" role="tab" aria-controls="rescisao" aria-selected="true" data-tab="rescisao">Rescisão</button><button class="tab" id="tab-fgts" role="tab" aria-controls="fgts" aria-selected="false" tabindex="-1" data-tab="fgts">FGTS</button><button class="tab" id="tab-horas" role="tab" aria-controls="horas" aria-selected="false" tabindex="-1" data-tab="horas">Horas extras</button></nav>
+<section class="panel layout" id="rescisao" role="tabpanel" aria-labelledby="tab-rescisao">
+<form class="card form-card" id="form-rescisao">
+<div class="card-header"><div><h2>Dados do contrato</h2><p>Preencha os dados básicos para calcular a rescisão.</p></div><button type="button" class="textbutton" data-example="rescisao">Ver exemplo</button></div>
+<div class="fields">
+<label class="field wide">Tipo de desligamento<select name="modality"><option value="dismissal">Dispensa sem justa causa</option><option value="indirect">Rescisão indireta reconhecida</option><option value="resignation">Pedido de demissão</option></select></label>
+<label class="field wide">Remuneração mensal<div class="money-field"><span>R$</span><input name="salary" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" required></div><small>Inclua as médias remuneratórias cabíveis.</small></label>
+<label class="field">Data de admissão<input type="date" name="start" min="1900-01-01" max="2100-12-31" required></label>
+<label class="field"><span id="end-label">Data da comunicação da dispensa</span><input type="date" name="end" min="1900-01-01" max="2100-12-31" required></label>
+<label class="field wide">Aviso prévio<select name="noticeMode"><option value="indemnified">Integralmente indenizado</option><option value="worked">Trabalhado (data final efetiva)</option><option value="none">Sem projeção adicional</option><option value="manual">Informar dias indenizados restantes</option></select></label>
+<label class="field wide" id="manual-notice" hidden>Dias indenizados restantes<input type="number" name="manualNotice" min="0" max="90" step="1" value="0"><small>Informe acima o último dia efetivamente trabalhado.</small></label>
+</div>
+<details class="details"><summary>Ajustar férias, pagamentos e outras verbas</summary><div class="fields">
+<label class="field">Férias integrais simples não gozadas<input type="number" name="fullVacations" min="0" max="100" value="0" step="1"></label>
+<label class="field">Férias integrais em dobro devidas<input type="number" name="doubleVacations" min="0" max="100" value="0" step="1"></label>
+<label class="field">Saldo de salário, em dias<input type="number" name="days" min="0" max="30" placeholder="Automático" step="1"></label>
+<label class="field">Férias proporcionais, em avos<input type="number" name="vacation" min="0" max="12" placeholder="Automático" step="1"></label>
+<label class="field">13º do ano da saída, em avos<input type="number" name="bonusFirst" min="0" max="12" placeholder="Automático" step="1"></label>
+<label class="field" id="bonus-next" hidden>13º do ano seguinte, em avos<input type="number" name="bonusSecond" min="0" max="12" placeholder="Automático" step="1"></label>
+<label class="field wide">Valores rescisórios já pagos (incluindo 13º)<div class="money-field"><span>R$</span><input name="payments" inputmode="decimal" placeholder="0,00" type="text"></div></label>
+<label class="field wide">Outras deduções informadas (ex.: aviso devido no pedido de demissão)<div class="money-field"><span>R$</span><input name="deductions" inputmode="decimal" placeholder="0,00" type="text"></div></label>
+</div><div class="helper">Períodos completos adquiridos não significam férias em aberto. Confira recibos, períodos concessivos, faltas e afastamentos. Não informe o mesmo pagamento duas vezes.</div></details>
+<div class="actions"><button type="submit" class="primary">Calcular rescisão</button><button type="reset" class="secondary">Limpar</button></div>
+<div class="error" role="alert"></div>
+</form>
+<aside class="card result" aria-label="Resultado da rescisão" data-output="rescisao"><div class="result-head"><span class="label">SALDO ESTIMADO DA RESCISÃO</span><strong class="amount">R$ —</strong><p class="sub">Verbas diretas, antes de tributos.</p></div><div class="result-body"><div class="facts"></div><h2>Memória de cálculo</h2><div class="empty">Informe a remuneração e as datas do contrato para ver a estimativa discriminada.</div><dl class="lines"></dl><div class="output-actions"><button type="button" class="secondary" data-action="copy" disabled>Copiar</button><button type="button" class="secondary" data-action="csv" disabled>CSV</button><button type="button" class="secondary" data-action="print" disabled>PDF / imprimir</button></div><div class="status" role="status"></div><p class="note">Estimativa de contrato contínuo e remuneração uniforme. Confira férias adquiridas, pagamentos anteriores, descontos, regras coletivas e eventual projeção. FGTS não incluído.</p></div></aside>
 </section>
-<div class="layout"><form id="form">
-<section class="card"><h2>Verbas rescisórias</h2><div class="fields">
-<label class="wide">Remuneração mensal (R$)<input name="salary" type="number" step=".01" min="0" required value="3000"><small>Informe a base remuneratória aplicável, incluindo médias quando cabíveis.</small></label>
-<label>Saldo de salário (dias)<input name="days" type="number" min="0" max="30" required value="15"></label>
-<label>Aviso indenizado (dias)<input name="noticeDays" type="number" min="0" max="90" required value="30"><small>0 se não devido ou trabalhado.</small></label>
-<label>13º devido (avos)<input name="thirteenth" type="number" min="0" max="12" required value="6"></label>
-<label>Férias proporcionais (avos)<input name="vacation" type="number" min="0" max="12" required value="6"></label>
-<label>Períodos integrais simples<input name="fullVacations" type="number" min="0" max="100" required value="0"></label>
-<label>Períodos devidos em dobro<input name="doubleVacations" type="number" min="0" max="100" required value="0"></label>
-<label class="wide">Valores já pagos sobre estas verbas (R$)<input name="payments" type="number" step=".01" min="0" required value="0"><small>Não inclua depósitos do FGTS. Informe os avos já considerando projeção do aviso, se aplicável.</small></label>
-</div></section>
-<section class="card"><h2>FGTS e multa</h2><p class="note">Use valores de todo o período que pretende apurar. Não some automaticamente o resultado às demais verbas.</p><div class="fields">
-<label class="wide">Base remuneratória sujeita ao FGTS (R$)<input name="fgtsBase" type="number" step=".01" min="0" required value="42000"><small>Ex.: salários, 13º e aviso indenizado sujeitos ao FGTS; exclua férias indenizadas.</small></label>
-<label>Depósitos comprovados (R$)<input name="fgtsPaid" type="number" step=".01" min="0" required value="2000"></label>
-<label>Multa aplicável<select name="fineRate"><option value="40">40% (se devida)</option><option value="20">20% (se devida)</option><option value="0">Não apurar</option></select></label>
-<label class="wide">Base do FGTS para multa (R$)<input name="fineBase" type="number" step=".01" min="0" required value="3120"><small>Depósitos devidos para fins rescisórios (inclusive valores já recolhidos); verifique atualização, juros, saques e exclusão da projeção do aviso indenizado, Tema 255 do TST.</small></label>
-</div></section>
-<section class="card"><h2>Horas extras e DSR</h2><p class="note">Simulação de um único mês homogêneo. Informe o divisor da jornada contratual e os dias da competência.</p><div class="fields">
-<label>Divisor mensal<input name="divisor" type="number" min="1" max="300" value="200" required></label>
-<label>Horas extras (mês)<input name="hours" type="number" min="0" step=".01" value="20" required></label>
-<label>Adicional (%)<input name="premium" type="number" min="50" max="1000" step=".01" value="50" required></label>
-<label>Dias úteis<input name="workdays" type="number" min="1" max="31" value="25" required></label>
-<label>Dias de repouso/feriados<input name="restdays" type="number" min="0" max="30" value="5" required></label>
-</div><p class="note" style="margin:12px 0 0">DSR somente quando devido. Use a regra aplicável à categoria e à escala. Reflexos em outras verbas e FGTS sobre horas extras devem ser apurados separadamente.</p></section>
-<div class="buttons"><button type="submit">Calcular</button><button type="button" class="alt" id="example">Restaurar exemplo</button><button type="button" class="alt" id="print">Imprimir / PDF</button><button type="button" class="alt" id="export">Exportar CSV</button></div><div id="error" class="error" role="alert"></div></form>
-<aside class="card result" aria-live="polite"><h2>Memória de cálculo</h2><div class="total"><small>Saldo bruto das verbas rescisórias após pagamentos informados</small><strong id="directBalance">R$ 0,00</strong></div>
-<dl id="rows"></dl><p class="note" style="margin:16px 0 0">Simulação indicativa; não calcula INSS, IRRF, juros, correção, descontos legais, multas dos arts. 467/477, reflexos completos ou direitos especiais. Valores não são automaticamente cumulativos.</p></aside>
-</div><footer>Fundamentos: <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">CLT</a> (arts. 59, 137, 146, 147, 487); <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm">Constituição Federal</a> (art. 7º); <a href="https://www.planalto.gov.br/ccivil_03/leis/l4090.htm">Lei 4.090/62</a>; <a href="https://www.planalto.gov.br/ccivil_03/leis/l8036compilada.htm">Lei 8.036/90</a>; <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm">Lei 12.506/11</a>; Tema 255 do TST. Ferramenta experimental, não substitui liquidação profissional.</footer></main>
-<script src="calc.js"></script><script>
-const form=document.getElementById('form'), f=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
-const rows=[
-['Saldo de salário','balance'],['Aviso prévio indenizado','notice'],['13º proporcional','bonus'],['Férias (principal)','holidays'],['Terço constitucional','third'],['Total bruto','gross'],['Pagamentos informados','payments'],
-['FGTS e multa',null],['Depósitos devidos (8%)','fgtsDue'],['Diferença de depósitos','fgtsDifference'],['Multa estimada','fine'],
-['Horas extras e DSR',null],['Hora normal','hourly'],['Horas extras','overtime'],['DSR estimado','dsr'],['Total de horas extras + DSR','overtimeTotal']
-];
-let lastResult=null;
-function update(){lastResult=null;const error=document.getElementById('error');try{
-if(!form.checkValidity())throw new Error('Revise os campos antes de calcular.');
-const values=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));
-const r=VerbaLab.calculate(values);lastResult={values,result:r};error.textContent='';
-document.getElementById('directBalance').textContent=f.format(r.directBalance);
-document.getElementById('rows').replaceChildren(...rows.map(([label,key])=>{const box=document.createElement('div');box.className=key?'item':'section';if(key){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=f.format(r[key]);box.append(dt,dd)}else box.textContent=label;return box}));
-}catch(e){error.textContent=e.message;document.getElementById('directBalance').textContent='—';document.getElementById('rows').replaceChildren()}}
-form.addEventListener('submit',e=>{e.preventDefault();update()});form.addEventListener('input',update);document.getElementById('example').onclick=()=>{form.reset();update()};document.getElementById('print').onclick=()=>window.print();
-document.getElementById('export').onclick=()=>{
-  if(!lastResult)return;
-  const entries=rows.filter(([label,key])=>key).map(([label,key])=>[label,lastResult.result[key].toFixed(2).replace('.',',')]);
-  const data=[['VerbaLab BR - estimativa indicativa','R$'],...entries,['Saldo bruto após pagamentos',lastResult.result.directBalance.toFixed(2).replace('.',',')]];
-  const csv='\uFEFF'+data.map(row=>row.join(';')).join('\r\n');
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}), url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download='verbalab-estimativa.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
-function updateDates(){
-  const result=document.getElementById('date-result');result.replaceChildren();
-  try{
-    const t=VerbaLab.dateHelper(document.getElementById('hire').value,document.getElementById('departure').value,document.getElementById('indemnity').value==='yes');
-    const lines=[['Tempo completo na data informada',t.years+' ano(s)'],['Aviso proporcional estimado (se devido)',t.suggestedNoticeDays+' dias'],['Data final considerada',t.projectedDate.split('-').reverse().join('/')],...t.thirteenthByYear.map(x=>['13º de '+x.year,x.avos+'/12 avos'])];
-    for(const [label,value] of lines){const line=document.createElement('div');line.className='item';const l=document.createElement('span'),v=document.createElement('strong');l.textContent=label;v.textContent=value;line.append(l,v);result.append(line)}
-  }catch(e){result.textContent=e.message;}
+<section class="panel layout" id="fgts" role="tabpanel" aria-labelledby="tab-fgts" hidden>
+<form class="card form-card" id="form-fgts">
+<div class="card-header"><div><h2>FGTS e multa rescisória</h2><p>Apuração nominal de depósitos e multa, em separado.</p></div><button type="button" class="textbutton" data-example="fgts">Ver exemplo</button></div>
+<div class="fields">
+<label class="field wide">Base remuneratória sujeita ao FGTS<div class="money-field"><span>R$</span><input name="base" inputmode="decimal" placeholder="0,00" type="text" required></div><small>Total das bases sujeitas à alíquota de 8% no período.</small></label>
+<label class="field wide">Depósitos comprovados nesse período<div class="money-field"><span>R$</span><input name="paid" inputmode="decimal" placeholder="0,00" type="text"></div></label>
+<label class="field wide">Multa rescisória<select name="fineRate"><option value="40">40% quando devida</option><option value="20">20% quando devida</option><option value="0">Sem multa</option></select></label>
+<label class="field wide" id="fine-field">Base do FGTS para a multa<div class="money-field"><span>R$</span><input name="fineBase" inputmode="decimal" placeholder="0,00" type="text" required></div><small>Base rescisória conferida no extrato e apuração jurídica; inclui depósitos devidos e exclui a projeção do aviso indenizado (Tema 255/TST).</small></label>
+</div><div class="actions"><button type="submit" class="primary">Calcular FGTS</button><button type="reset" class="secondary">Limpar</button></div><div class="error" role="alert"></div>
+</form>
+<aside class="card result" aria-label="Resultado de FGTS" data-output="fgts"><div class="result-head"><span class="label">DIFERENÇA DE FGTS + MULTA</span><strong class="amount">R$ —</strong><p class="sub">Valores nominais, separados da rescisão direta.</p></div><div class="result-body"><div class="facts"></div><h2>Memória de cálculo</h2><div class="empty">Preencha as bases para estimar os valores.</div><dl class="lines"></dl><div class="output-actions"><button type="button" class="secondary" data-action="copy" disabled>Copiar</button><button type="button" class="secondary" data-action="csv" disabled>CSV</button><button type="button" class="secondary" data-action="print" disabled>PDF / imprimir</button></div><div class="status" role="status"></div><p class="note">Não confunda saldo disponível da conta, diferença de depósitos e base da multa. Não inclui atualização monetária, juros ou alíquotas especiais.</p></div></aside>
+</section>
+<section class="panel layout" id="horas" role="tabpanel" aria-labelledby="tab-horas" hidden>
+<form class="card form-card" id="form-horas">
+<div class="card-header"><div><h2>Horas extras e DSR</h2><p>Informe as horas de uma única competência.</p></div><button type="button" class="textbutton" data-example="horas">Ver exemplo</button></div>
+<div class="fields">
+<label class="field wide">Remuneração mensal<div class="money-field"><span>R$</span><input name="salary" inputmode="decimal" placeholder="0,00" type="text" required></div></label>
+<label class="field wide">Divisor mensal<input name="divisor" type="number" min="1" max="300" value="220" required><small>Confirme o divisor aplicável à jornada.</small></label>
+<label class="field">Total de horas extras<input name="hours" type="number" inputmode="decimal" min="0" max="10000" step=".01" placeholder="0" required></label>
+<label class="field">Adicional (%)<input name="premium" type="number" min="50" max="1000" step=".01" value="50" required></label>
+<label class="field">Horas com segundo adicional<input name="extraHours" type="number" inputmode="decimal" min="0" max="10000" step=".01" placeholder="0"></label>
+<label class="field">Segundo adicional (%)<input name="extraPremium" type="number" min="50" max="1000" step=".01" value="100" required></label>
+<label class="field">Dias úteis da competência<input name="workdays" type="number" min="1" max="31" value="25" required></label>
+<label class="field">Repousos e feriados<input name="restdays" type="number" min="0" max="30" value="5" required></label>
+</div><div class="helper">Informe horas decimais: 1h30 = 1,5 h. Não repita as mesmas horas nos dois adicionais. Use zero em repousos se o DSR não for devido.</div>
+<div class="actions"><button type="submit" class="primary">Calcular horas extras</button><button type="reset" class="secondary">Limpar</button></div><div class="error" role="alert"></div>
+</form>
+<aside class="card result" aria-label="Resultado de horas extras" data-output="horas"><div class="result-head"><span class="label">HORAS EXTRAS + DSR</span><strong class="amount">R$ —</strong><p class="sub">Estimativa bruta de uma competência.</p></div><div class="result-body"><div class="facts"></div><h2>Memória de cálculo</h2><div class="empty">Informe a remuneração e as horas para calcular.</div><dl class="lines"></dl><div class="output-actions"><button type="button" class="secondary" data-action="copy" disabled>Copiar</button><button type="button" class="secondary" data-action="csv" disabled>CSV</button><button type="button" class="secondary" data-action="print" disabled>PDF / imprimir</button></div><div class="status" role="status"></div><p class="note">DSR simplificado por dias úteis e repousos informados. Não inclui reflexos em férias, 13º, aviso e FGTS, nem regras especiais de jornada.</p></div></aside>
+</section>
+<footer><div>VerbaLab BR · v0.3 · Projeto experimental de código aberto. Os cálculos acontecem neste dispositivo; não há cadastro nem envio dos dados preenchidos.</div><details><summary>Premissas, referências e limitações</summary><p>Não substitui uma liquidação completa. Não apura tributos, juros, correção, multas dos arts. 467 e 477, estabilidade, justa causa, acordo, contratos especiais ou regras coletivas automaticamente. As abas são independentes. Para dados jurídicos, verifique os documentos e a legislação aplicável.</p><p><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">CLT</a> · <a href="https://www.planalto.gov.br/ccivil_03/leis/l4090.htm">Lei 4.090/62</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm">Lei 12.506/11</a> · <a href="https://www.planalto.gov.br/ccivil_03/leis/l8036compilada.htm">Lei 8.036/90</a> · <a href="https://github.com/DionesLima141188/verbalab-br/blob/main/README.md">Documentação e referências completas</a>.</p></details></footer>
+</main>
+<script src="calc.js"></script>
+<script>
+'use strict';
+const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
+const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const dateBR=s=>s.split('-').reverse().join('/');
+const out={rescisao:null,fgts:null,horas:null};
+const labels={rescisao:'Rescisão',fgts:'FGTS e multa',horas:'Horas extras e DSR'};
+let active='rescisao';
+function selectTab(id,focus=false){
+ active=id;
+ for(const tab of $$('[data-tab]')){const selected=tab.dataset.tab===id;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;if(selected&&focus)tab.focus()}
+ for(const panel of $$('.panel'))panel.hidden=panel.id!==id;
 }
-document.getElementById('date-fields').addEventListener('input',updateDates);
-document.getElementById('date-fields').addEventListener('change',updateDates);
-updateDates();update();
-</script></body></html>
+for(const tab of $$('[data-tab]')){tab.addEventListener('click',()=>selectTab(tab.dataset.tab));tab.addEventListener('keydown',e=>{const tabs=$$('[data-tab]');const i=tabs.indexOf(tab);if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowLeft'?2:1))%3;selectTab(tabs[n].dataset.tab,true)}})}
+function decimal(value,name,required=false){
+ const s=String(value??'').trim().replace(/[\s\u00a0]/g,'');
+ if(!s){if(required)throw new Error('Informe '+name+'.');return 0}
+ let v;
+ if(s.includes(',')){if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+),\d{1,2}$/.test(s))throw new Error('Use um valor válido para '+name+'.');v=Number(s.replace(/\./g,'').replace(',','.'))}
+ else if(/^\d{1,3}(?:\.\d{3})+$/.test(s))v=Number(s.replace(/\./g,''));
+ else if(/^\d+(?:\.\d{1,2})?$/.test(s))v=Number(s);
+ else throw new Error('Use um valor válido para '+name+'.');
+ if(!Number.isFinite(v)||v<0)throw new Error('Valor inválido para '+name+'.');
+ return v;
+}
+const field=(form,name)=>form.elements.namedItem(name);
+const val=(form,name)=>field(form,name).value;
+const opt=(form,name)=>val(form,name)===''?undefined:Number(val(form,name));
+const num=(form,name)=>Number(val(form,name));
+function sync(form,id){
+ if(id==='rescisao'){
+   const modality=val(form,'modality'),notice=field(form,'noticeMode');
+   for(const option of [...notice.options])if(['indemnified','manual'].includes(option.value))option.disabled=modality==='resignation';
+   if(notice.selectedOptions[0]?.disabled)notice.value='none';
+   $('#manual-notice').hidden=notice.value!=='manual'; field(form,'manualNotice').disabled=notice.value!=='manual';
+   $('#end-label').textContent=notice.value==='indemnified'?'Data da comunicação da dispensa':'Último dia efetivamente trabalhado / data final';
+ } else if(id==='fgts'){
+   const no=val(form,'fineRate')==='0';$('#fine-field').hidden=no;field(form,'fineBase').disabled=no;
+ }
+}
+function render(id,result){
+ const target=$('[data-output="'+id+'"]');out[id]=result;
+ $('.amount',target).textContent=result?brl.format(result.total):'R$ —';
+ $('.empty',target).hidden=!!result;
+ $('.lines',target).replaceChildren();
+ $('.facts',target).replaceChildren();
+ $('.status',target).textContent='';
+ for(const button of $$('[data-action]',target))button.disabled=!result;
+ if(!result)return;
+ for(const [label,v] of result.facts){
+   const el=document.createElement('div');el.className='fact';const l=document.createElement('span'),b=document.createElement('b');l.textContent=label;b.textContent=v;el.append(l,b);$('.facts',target).append(el)
+ }
+ for(const [label,v,kind] of result.rows){
+   const el=document.createElement('div');el.className='line'+(kind?' '+kind:'');
+   const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=brl.format(v);el.append(dt,dd);$('.lines',target).append(el)
+ }
+}
+function calculate(id,showError=false){
+ const form=$('#form-'+id);sync(form,id);
+ const error=$('.error',form);error.textContent='';
+ try{
+ if(!form.checkValidity()){if(showError){const bad=$(':invalid',form);if(bad?.closest('details'))bad.closest('details').open=true;form.reportValidity();}render(id,null);return false}
+ let result;
+ if(id==='rescisao'){
+  const r=VerbaLab.terminationEstimate({salary:decimal(val(form,'salary'),'a remuneração',true),start:val(form,'start'),end:val(form,'end'),modality:val(form,'modality'),noticeMode:val(form,'noticeMode'),manualNotice:num(form,'manualNotice'),fullVacations:num(form,'fullVacations'),doubleVacations:num(form,'doubleVacations'),days:opt(form,'days'),vacation:opt(form,'vacation'),bonusAvos:[opt(form,'bonusFirst'),opt(form,'bonusSecond')],payments:decimal(val(form,'payments'),'pagamentos'),deductions:decimal(val(form,'deductions'),'deduções')});
+  $('#bonus-next').hidden=r.bonuses.length<2;
+  result={total:r.total,facts:[['Aviso indenizado',r.appliedDays+' dias'],['Data final projetada',dateBR(r.projectedDate)],['Férias proporcionais',r.vacation+'/12'],['Períodos integrais adquiridos',String(r.cycle.periods)]],rows:[
+   ['Saldo salarial · '+r.days+' dias',r.balance],['Aviso prévio indenizado',r.notice],...r.bonuses.map(b=>['13º de '+b.year+' · '+b.avos+'/12',b.value]),['Férias proporcionais',r.vacationProportional],['Férias integrais simples',r.vacationFull],['Férias integrais em dobro',r.vacationDouble],['Terço constitucional',r.third],['Total bruto',r.gross,'sum'],['Pagamentos informados',r.payments?-r.payments:0,'small'],['Outras deduções',r.deductions?-r.deductions:0,'small'],['Saldo estimado',r.total,'sum']]};
+ }else if(id==='fgts'){
+   const rate=num(form,'fineRate');const r=VerbaLab.fgtsEstimate({base:decimal(val(form,'base'),'a base dos depósitos',true),paid:decimal(val(form,'paid'),'depósitos comprovados'),fineRate:rate,fineBase:rate?decimal(val(form,'fineBase'),'a base da multa',true):0});
+   result={total:r.combined,facts:[['Alíquota de depósitos','8%'],['Multa informada',rate+'%']],rows:[['Depósitos estimados',r.due],['Depósitos comprovados',r.paid],['Diferença de depósitos',r.difference],['Multa rescisória',r.fine],['Diferença + multa',r.combined,'sum']]};
+ }else{
+   const r=VerbaLab.overtimeEstimate({salary:decimal(val(form,'salary'),'a remuneração',true),divisor:num(form,'divisor'),hours:num(form,'hours'),premium:num(form,'premium'),extraHours:num(form,'extraHours'),extraPremium:num(form,'extraPremium'),workdays:num(form,'workdays'),restdays:num(form,'restdays')});
+   result={total:r.total,facts:[['Hora normal',brl.format(r.hourly)],['Divisor',val(form,'divisor')]],rows:[['Horas extras · '+val(form,'premium')+'%',r.first],['Horas extras · '+val(form,'extraPremium')+'%',r.second],['Subtotal de extras',r.extra],['DSR sobre extras',r.dsr],['Total bruto',r.total,'sum']]};
+ }
+ render(id,result);return true;
+ }catch(e){render(id,null);error.textContent=e.message;return false}
+}
+const examples={rescisao:{modality:'dismissal',salary:'3.000,00',start:'2025-06-01',end:'2026-11-20',noticeMode:'indemnified',fullVacations:1,doubleVacations:0,days:'',vacation:'',bonusFirst:'',bonusSecond:'',payments:'1.000,00',deductions:''},fgts:{base:'42.000,00',paid:'2.000,00',fineRate:40,fineBase:'3.120,00'},horas:{salary:'2.200,00',divisor:220,hours:20,premium:50,extraHours:10,extraPremium:100,workdays:25,restdays:5}};
+for(const id of Object.keys(out)){
+ const form=$('#form-'+id);form.addEventListener('input',()=>calculate(id));form.addEventListener('change',()=>calculate(id));
+ form.addEventListener('submit',e=>{e.preventDefault();if(calculate(id,true)&&window.matchMedia('(max-width:780px)').matches)$('[data-output="'+id+'"]').scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ form.addEventListener('reset',()=>setTimeout(()=>{sync(form,id);render(id,null);$('.error',form).textContent='';if(id==='rescisao')$('#bonus-next').hidden=true},0));
+ $('[data-example="'+id+'"]').addEventListener('click',()=>{form.reset();setTimeout(()=>{for(const [key,v] of Object.entries(examples[id]))field(form,key).value=v;calculate(id,true);$('.status',$('[data-output="'+id+'"]')).textContent='Exemplo fictício carregado.'},0)});
+ sync(form,id);
+}
+function exportText(id){const r=out[id];return ['VerbaLab BR | '+labels[id]+' (estimativa)',...r.facts.map(([k,v])=>k+': '+v),'',...r.rows.map(([k,v])=>k+': '+brl.format(v)),'','Estimativa bruta, sujeita à conferência e às premissas da ferramenta.'].join('\n')}
+for(const button of $$('[data-action]'))button.addEventListener('click',async()=>{
+ const id=button.closest('[data-output]').dataset.output,r=out[id];if(!r)return;
+ const status=$('.status',button.closest('[data-output]'));
+ if(button.dataset.action==='print'){window.print();return}
+ if(button.dataset.action==='copy'){
+  try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(exportText(id));else{const t=document.createElement('textarea');t.value=exportText(id);document.body.append(t);t.select();if(!document.execCommand('copy'))throw Error();t.remove()}status.textContent='Memória copiada.'}catch{status.textContent='Não foi possível copiar. Use CSV ou PDF.'}return
+ }
+ const rows=[['VerbaLab BR - '+labels[id],'Valor (R$)'],...r.facts,...r.rows.map(([k,v])=>[k,v.toFixed(2).replace('.',',')])];
+ const csv='\ufeff'+rows.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='verbalab-'+id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='CSV gerado.';
+});
+</script>
+</body>
+</html>
